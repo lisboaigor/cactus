@@ -12,7 +12,6 @@ trocam eventos entre si, e a nuvem é só mais um deles. O diagrama mostra o
 desenho pretendido; linhas tracejadas são o que ainda não foi implementado.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 flowchart TB
     subgraph loja["Loja"]
         front["App Tauri + Next.js"]
@@ -45,7 +44,6 @@ setas são dependências e apontam para dentro. O diagrama mostra as principais;
 tabela tem a regra completa.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 flowchart TB
     app["app<br/>composition root (Laravel Rust)"]
 
@@ -105,7 +103,6 @@ banco são o `load` e o `append`. Tudo o que o `append` grava vai numa transaç�
 só.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 sequenceDiagram
     autonumber
     participant C as Cliente
@@ -147,7 +144,6 @@ assinatura do nó que o gravou, então quem recebe confere a cadeia sem precisar
 confiar em quem enviou.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 flowchart LR
     g["gênese<br/>(tenant, nó)"] --> e1["evento 1<br/>assinado"]
     e1 -- "hash" --> e2["evento 2<br/>assinado"]
@@ -185,7 +181,6 @@ Cada módulo declara de quais depende. São dependências de produto, não de cr
 a conversa entre módulos continua sendo só por eventos de integração.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 flowchart BT
     catalogo --> plataforma
     clientes --> plataforma

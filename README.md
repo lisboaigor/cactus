@@ -63,7 +63,6 @@ O mesmo sistema atende quem não quer cuidar de servidor e quem quer ter tudo em
 casa. Mudar de um para o outro faz parte do desenho: os dados vão junto.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"ui-sans-serif, system-ui, sans-serif","primaryColor":"#d8f3dc","primaryTextColor":"#081c15","primaryBorderColor":"#2d6a4f","secondaryColor":"#b7e4c7","tertiaryColor":"#f1faee","clusterBkg":"#f1faee","clusterBorder":"#95d5b2","titleColor":"#1b4332","edgeLabelBackground":"#f1faee","lineColor":"#40916c","actorBkg":"#d8f3dc","actorBorder":"#2d6a4f","actorTextColor":"#081c15","actorLineColor":"#95d5b2","signalColor":"#40916c","signalTextColor":"#40916c","noteBkgColor":"#fff3b0","noteTextColor":"#3d2c00","noteBorderColor":"#e09f3e","sequenceNumberColor":"#ffffff"}}}%%
 flowchart LR
     negocio(["Seu negócio"])
     negocio --> nuvem["Mandacaru na nuvem<br/>sem servidor para cuidar"]
