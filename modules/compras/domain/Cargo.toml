@@ -1,0 +1,13 @@
+[package]
+name = "compras-domain"
+description = "Domínio de Compras e fornecedores"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }

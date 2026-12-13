@@ -1,0 +1,16 @@
+[package]
+name = "plataforma-application"
+description = "Casos de uso de Plataforma"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+plataforma-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-modules = { workspace = true }
+mandacaru-integration = { workspace = true }

@@ -1,0 +1,16 @@
+[package]
+name = "estoque-application"
+description = "Casos de uso de Estoque"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+estoque-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-modules = { workspace = true }
+mandacaru-integration = { workspace = true }

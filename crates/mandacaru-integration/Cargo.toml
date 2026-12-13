@@ -1,0 +1,12 @@
+[package]
+name = "mandacaru-integration"
+description = "Linguagem publicada: eventos de integração entre módulos e nós"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

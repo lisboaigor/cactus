@@ -1,0 +1,19 @@
+[package]
+name = "mandacaru-db"
+description = "Pool por modo (Postgres com RLS ou Postgres/SQLite), SeaORM 2 e migrations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+sea-orm = { workspace = true }
+sea-orm-migration = { workspace = true }
+sqlx = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }

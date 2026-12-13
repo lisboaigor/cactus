@@ -1,0 +1,16 @@
+[package]
+name = "mandacaru-relocation"
+description = "Mudança de plano: mover um tenant entre células e nós"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }
+mandacaru-node = { workspace = true }
+mandacaru-eventstore = { workspace = true }
+mandacaru-directory = { workspace = true }

@@ -1,0 +1,18 @@
+[package]
+name = "carteiras-infrastructure"
+description = "Adaptadores de Carteiras e soberania"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+carteiras-application = { workspace = true }
+carteiras-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+mandacaru-db = { workspace = true }
+mandacaru-eventstore = { workspace = true }

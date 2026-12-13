@@ -1,0 +1,16 @@
+[package]
+name = "financeiro-application"
+description = "Casos de uso de Financeiro"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+financeiro-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-modules = { workspace = true }
+mandacaru-integration = { workspace = true }

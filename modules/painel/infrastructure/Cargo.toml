@@ -1,0 +1,18 @@
+[package]
+name = "painel-infrastructure"
+description = "Adaptadores de Painel (dashboard e alertas)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+painel-application = { workspace = true }
+painel-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+mandacaru-db = { workspace = true }
+mandacaru-eventstore = { workspace = true }

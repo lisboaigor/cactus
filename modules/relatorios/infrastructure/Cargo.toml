@@ -1,0 +1,18 @@
+[package]
+name = "relatorios-infrastructure"
+description = "Adaptadores de Relatórios e BI prescritivo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+relatorios-application = { workspace = true }
+relatorios-domain = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+mandacaru-db = { workspace = true }
+mandacaru-eventstore = { workspace = true }

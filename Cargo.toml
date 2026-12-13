@@ -1,0 +1,182 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/shared-kernel",
+    "crates/mandacaru-tenancy",
+    "crates/mandacaru-modules",
+    "crates/mandacaru-integration",
+    "crates/mandacaru-contracts",
+    "crates/mandacaru-db",
+    "crates/mandacaru-eventstore",
+    "crates/mandacaru-testkit",
+    "crates/mandacaru-node",
+    "crates/mandacaru-p2p",
+    "crates/mandacaru-anchor",
+    "crates/mandacaru-extensions",
+    "crates/mandacaru-extension-sdk",
+    "crates/mandacaru-directory",
+    "crates/mandacaru-relocation",
+    "modules/plataforma/domain",
+    "modules/plataforma/application",
+    "modules/plataforma/infrastructure",
+    "modules/catalogo/domain",
+    "modules/catalogo/application",
+    "modules/catalogo/infrastructure",
+    "modules/estoque/domain",
+    "modules/estoque/application",
+    "modules/estoque/infrastructure",
+    "modules/vendas/domain",
+    "modules/vendas/application",
+    "modules/vendas/infrastructure",
+    "modules/clientes/domain",
+    "modules/clientes/application",
+    "modules/clientes/infrastructure",
+    "modules/compras/domain",
+    "modules/compras/application",
+    "modules/compras/infrastructure",
+    "modules/financeiro/domain",
+    "modules/financeiro/application",
+    "modules/financeiro/infrastructure",
+    "modules/fiscal/domain",
+    "modules/fiscal/application",
+    "modules/fiscal/infrastructure",
+    "modules/pdv/domain",
+    "modules/pdv/application",
+    "modules/pdv/infrastructure",
+    "modules/mandacaru-pay/domain",
+    "modules/mandacaru-pay/application",
+    "modules/mandacaru-pay/infrastructure",
+    "modules/carteiras/domain",
+    "modules/carteiras/application",
+    "modules/carteiras/infrastructure",
+    "modules/relatorios/domain",
+    "modules/relatorios/application",
+    "modules/relatorios/infrastructure",
+    "modules/painel/domain",
+    "modules/painel/application",
+    "modules/painel/infrastructure",
+    "app",
+]
+
+# A casca Tauri do frontend é um projeto Cargo separado (como no geofencer):
+# não compartilha o Cargo.lock nem puxa WebKit/GTK num `cargo build --workspace`.
+exclude = ["frontend/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Servidor, módulos e app: AGPL-3.0 sem CLA (ADR 0002). SDKs, tipos e
+# protocolo sobrescrevem com MIT OR Apache-2.0 no próprio Cargo.toml.
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+# Como no finledger: nada de unwrap()/expect() em código de produção.
+unwrap_used = "deny"
+expect_used = "deny"
+
+[workspace.dependencies]
+# ── Internos ────────────────────────────────────────────────────────────────
+shared-kernel = { path = "crates/shared-kernel" }
+mandacaru-tenancy = { path = "crates/mandacaru-tenancy" }
+mandacaru-modules = { path = "crates/mandacaru-modules" }
+mandacaru-integration = { path = "crates/mandacaru-integration" }
+mandacaru-contracts = { path = "crates/mandacaru-contracts" }
+mandacaru-db = { path = "crates/mandacaru-db" }
+mandacaru-eventstore = { path = "crates/mandacaru-eventstore" }
+mandacaru-testkit = { path = "crates/mandacaru-testkit" }
+mandacaru-node = { path = "crates/mandacaru-node" }
+mandacaru-p2p = { path = "crates/mandacaru-p2p" }
+mandacaru-anchor = { path = "crates/mandacaru-anchor" }
+mandacaru-extensions = { path = "crates/mandacaru-extensions" }
+mandacaru-extension-sdk = { path = "crates/mandacaru-extension-sdk" }
+mandacaru-directory = { path = "crates/mandacaru-directory" }
+mandacaru-relocation = { path = "crates/mandacaru-relocation" }
+plataforma-domain = { path = "modules/plataforma/domain" }
+plataforma-application = { path = "modules/plataforma/application" }
+plataforma-infrastructure = { path = "modules/plataforma/infrastructure" }
+catalogo-domain = { path = "modules/catalogo/domain" }
+catalogo-application = { path = "modules/catalogo/application" }
+catalogo-infrastructure = { path = "modules/catalogo/infrastructure" }
+estoque-domain = { path = "modules/estoque/domain" }
+estoque-application = { path = "modules/estoque/application" }
+estoque-infrastructure = { path = "modules/estoque/infrastructure" }
+vendas-domain = { path = "modules/vendas/domain" }
+vendas-application = { path = "modules/vendas/application" }
+vendas-infrastructure = { path = "modules/vendas/infrastructure" }
+clientes-domain = { path = "modules/clientes/domain" }
+clientes-application = { path = "modules/clientes/application" }
+clientes-infrastructure = { path = "modules/clientes/infrastructure" }
+compras-domain = { path = "modules/compras/domain" }
+compras-application = { path = "modules/compras/application" }
+compras-infrastructure = { path = "modules/compras/infrastructure" }
+financeiro-domain = { path = "modules/financeiro/domain" }
+financeiro-application = { path = "modules/financeiro/application" }
+financeiro-infrastructure = { path = "modules/financeiro/infrastructure" }
+fiscal-domain = { path = "modules/fiscal/domain" }
+fiscal-application = { path = "modules/fiscal/application" }
+fiscal-infrastructure = { path = "modules/fiscal/infrastructure" }
+pdv-domain = { path = "modules/pdv/domain" }
+pdv-application = { path = "modules/pdv/application" }
+pdv-infrastructure = { path = "modules/pdv/infrastructure" }
+mandacaru-pay-domain = { path = "modules/mandacaru-pay/domain" }
+mandacaru-pay-application = { path = "modules/mandacaru-pay/application" }
+mandacaru-pay-infrastructure = { path = "modules/mandacaru-pay/infrastructure" }
+carteiras-domain = { path = "modules/carteiras/domain" }
+carteiras-application = { path = "modules/carteiras/application" }
+carteiras-infrastructure = { path = "modules/carteiras/infrastructure" }
+relatorios-domain = { path = "modules/relatorios/domain" }
+relatorios-application = { path = "modules/relatorios/application" }
+relatorios-infrastructure = { path = "modules/relatorios/infrastructure" }
+painel-domain = { path = "modules/painel/domain" }
+painel-application = { path = "modules/painel/application" }
+painel-infrastructure = { path = "modules/painel/infrastructure" }
+
+# ── Externos ────────────────────────────────────────────────────────────────
+# Declarados aqui para fixar as versões, mas ainda não usados por nenhum
+# crate: cada crate passa a depender deles quando o código chegar.
+# Casca HTTP, validação, auth, filas (Redis), Reverb e workflows. O banco do
+# Laravel não é usado (ver docs/adr/0001). O stable usa 0.2; 0.3.0 é a atual.
+# Sem features por enquanto: redis, reverb e o driver de fila database entram
+# junto com os jobs.
+laravel = { package = "laravel-rust", version = "0.3", default-features = false }
+# Todo acesso ao banco: event store, outbox, projeções e migrations.
+sea-orm = { version = "2", features = ["sqlx-postgres", "runtime-tokio-rustls", "macros", "with-uuid", "with-json", "with-chrono", "with-rust_decimal", "sqlx-sqlite"] }
+sea-orm-migration = { version = "2", features = ["sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls"] }
+# Só em mandacaru-db: ganchos after_connect/before_acquire/after_release do pool
+# para a GUC app.tenant_id da RLS, como em bootstrap/database.rs do finledger.
+sqlx = { version = "0.9", default-features = false, features = ["postgres", "sqlite", "runtime-tokio", "tls-rustls", "uuid", "chrono"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+async-trait = "0.1"
+trait-variant = "0.1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1", features = ["macros", "serde"] }
+tracing = "0.1"
+# Tipos TypeScript gerados a partir de mandacaru-contracts.
+ts-rs = "12"
+testcontainers = "0.28"
+testcontainers-modules = { version = "0.16", features = ["postgres"] }
+# ── Nós soberanos, federação e extensões ────────────────────────────────────
+# Transporte P2P entre nós (ADR 0003).
+iroh = "1"
+# Chave do nó e assinatura dos eventos.
+ed25519-dalek = { version = "3", features = ["rand_core"] }
+# Hash dos eventos e raiz Merkle do log.
+blake3 = "1"
+# Semente da chave do nó.
+getrandom = "0.4"
+# Cliente OpenTimestamps. O crate publicado é antigo (0.2, 2023) e só cobre o
+# formato da prova; o envio aos calendários pode precisar ser nosso.
+opentimestamps = "0.2"
+# Host das extensões WASM no Component Model (ADR 0004).
+wasmtime = { version = "51", default-features = false, features = ["component-model", "cranelift", "async", "runtime"] }
+# Lado da extensão: bindings gerados a partir de wit/.
+wit-bindgen = "0.64"

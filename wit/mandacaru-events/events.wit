@@ -1,0 +1,5 @@
+// Eventos de integração que uma extensão pode assinar.
+package mandacaru:events@1.0.0;
+
+/// Envelope e tipos de evento, espelhando `mandacaru-integration`.
+interface integration {}

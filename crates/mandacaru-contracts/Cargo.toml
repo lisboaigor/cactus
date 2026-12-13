@@ -1,0 +1,13 @@
+[package]
+name = "mandacaru-contracts"
+description = "DTOs da API v1, compartilhados com o front"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }

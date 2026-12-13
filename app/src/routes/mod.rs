@@ -1,0 +1,3 @@
+//! Rotas.
+
+pub mod api;

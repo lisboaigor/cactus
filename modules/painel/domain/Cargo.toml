@@ -1,0 +1,13 @@
+[package]
+name = "painel-domain"
+description = "Domínio de Painel (dashboard e alertas)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }

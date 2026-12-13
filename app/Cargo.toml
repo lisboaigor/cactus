@@ -1,0 +1,68 @@
+[package]
+name = "mandacaru-app"
+description = "Composition root: API HTTP, filas, Reverb e workflows em Laravel Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mandacaru"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+laravel = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+mandacaru-modules = { workspace = true }
+mandacaru-integration = { workspace = true }
+mandacaru-contracts = { workspace = true }
+mandacaru-db = { workspace = true }
+mandacaru-eventstore = { workspace = true }
+mandacaru-node = { workspace = true }
+mandacaru-p2p = { workspace = true }
+mandacaru-anchor = { workspace = true }
+mandacaru-extensions = { workspace = true }
+mandacaru-directory = { workspace = true }
+mandacaru-relocation = { workspace = true }
+plataforma-infrastructure = { workspace = true }
+catalogo-infrastructure = { workspace = true }
+estoque-infrastructure = { workspace = true }
+vendas-infrastructure = { workspace = true }
+clientes-infrastructure = { workspace = true }
+compras-infrastructure = { workspace = true }
+financeiro-infrastructure = { workspace = true }
+fiscal-infrastructure = { workspace = true }
+pdv-infrastructure = { workspace = true }
+mandacaru-pay-infrastructure = { workspace = true }
+carteiras-infrastructure = { workspace = true }
+relatorios-infrastructure = { workspace = true }
+painel-infrastructure = { workspace = true }
+plataforma-application = { workspace = true }
+catalogo-application = { workspace = true }
+estoque-application = { workspace = true }
+vendas-application = { workspace = true }
+clientes-application = { workspace = true }
+compras-application = { workspace = true }
+financeiro-application = { workspace = true }
+fiscal-application = { workspace = true }
+pdv-application = { workspace = true }
+mandacaru-pay-application = { workspace = true }
+carteiras-application = { workspace = true }
+relatorios-application = { workspace = true }
+painel-application = { workspace = true }
+
+[dev-dependencies]
+chrono = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }

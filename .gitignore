@@ -1,0 +1,25 @@
+/target
+**/*.rs.bk
+.env
+!.env.example
+/frontend/node_modules
+/frontend/out
+/frontend/.next
+/frontend/src-tauri/target
+
+# Locais (por máquina), não versionar
+.claude/settings.local.json
+.impeccable/config.local.json
+# Pacote do Impeccable já instalado em .claude/
+cactus-impeccable.tgz
+
+# Dados e chave de um nó local
+/storage
+
+# Chaves e certificados (inclusive o A1 fiscal) nunca são versionados
+*.key
+*.pem
+*.p12
+*.pfx
+
+.DS_Store

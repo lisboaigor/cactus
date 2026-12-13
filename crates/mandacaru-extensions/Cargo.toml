@@ -1,0 +1,17 @@
+[package]
+name = "mandacaru-extensions"
+description = "Host das extensões WASM (wasmtime, Component Model)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }
+mandacaru-tenancy = { workspace = true }
+mandacaru-modules = { workspace = true }
+mandacaru-integration = { workspace = true }
+mandacaru-eventstore = { workspace = true }

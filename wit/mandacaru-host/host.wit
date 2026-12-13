@@ -1,0 +1,22 @@
+// Interface que o nó Mandacaru oferece às extensões.
+package mandacaru:host@1.0.0;
+
+/// Leitura das projeções permitidas pelo manifesto.
+interface projections {}
+
+/// Envio de comandos públicos dos módulos.
+interface commands {}
+
+/// HTTP externo, só para os domínios declarados.
+interface http {}
+
+/// Pontos de contribuição declarativos (comandos, menu, colunas, cards...).
+interface contributions {}
+
+/// O que a extensão importa do host e o que exporta.
+world extension {
+    import projections;
+    import commands;
+    import http;
+    export contributions;
+}

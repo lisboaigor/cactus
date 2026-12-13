@@ -1,0 +1,13 @@
+[package]
+name = "vendas-domain"
+description = "Domínio de Vendas e orçamentos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+shared-kernel = { workspace = true }
