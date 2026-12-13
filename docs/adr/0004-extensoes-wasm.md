@@ -2,6 +2,9 @@
 
 Data: 13/12/2026. Estado: aceita.
 
+Os pacotes WIT ficam hoje em `public/wit/`
+([ADR 0010](0010-topologia-de-diretorios.md)).
+
 ## Decisão
 
 1. Extensões de terceiros são componentes WebAssembly no Component Model,

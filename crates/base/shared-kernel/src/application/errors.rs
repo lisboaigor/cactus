@@ -5,7 +5,7 @@
 //! outro tenant, para não revelar que existe), conflito vira 409.
 
 use crate::{
-    application::{ports::repository::RepositoryError, validation::ValidationFailures},
+    application::{load_append::RepositoryError, validation::ValidationFailures},
     domain::{errors::DomainError, ids::NodeId},
 };
 

@@ -6,4 +6,3 @@ pub mod clock;
 pub mod event_store;
 pub mod id_generator;
 pub mod outbox;
-pub mod repository;

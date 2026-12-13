@@ -1,61 +1,15 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/shared-kernel",
-    "crates/mandacaru-tenancy",
-    "crates/mandacaru-modules",
-    "crates/mandacaru-integration",
-    "crates/mandacaru-contracts",
-    "crates/mandacaru-db",
-    "crates/mandacaru-eventstore",
-    "crates/mandacaru-testkit",
-    "crates/mandacaru-node",
-    "crates/mandacaru-p2p",
-    "crates/mandacaru-anchor",
-    "crates/mandacaru-extensions",
-    "crates/mandacaru-extension-sdk",
-    "crates/mandacaru-directory",
-    "crates/mandacaru-relocation",
-    "modules/plataforma/domain",
-    "modules/plataforma/application",
-    "modules/plataforma/infrastructure",
-    "modules/catalogo/domain",
-    "modules/catalogo/application",
-    "modules/catalogo/infrastructure",
-    "modules/estoque/domain",
-    "modules/estoque/application",
-    "modules/estoque/infrastructure",
-    "modules/vendas/domain",
-    "modules/vendas/application",
-    "modules/vendas/infrastructure",
-    "modules/clientes/domain",
-    "modules/clientes/application",
-    "modules/clientes/infrastructure",
-    "modules/compras/domain",
-    "modules/compras/application",
-    "modules/compras/infrastructure",
-    "modules/financeiro/domain",
-    "modules/financeiro/application",
-    "modules/financeiro/infrastructure",
-    "modules/fiscal/domain",
-    "modules/fiscal/application",
-    "modules/fiscal/infrastructure",
-    "modules/pdv/domain",
-    "modules/pdv/application",
-    "modules/pdv/infrastructure",
-    "modules/mandacaru-pay/domain",
-    "modules/mandacaru-pay/application",
-    "modules/mandacaru-pay/infrastructure",
-    "modules/carteiras/domain",
-    "modules/carteiras/application",
-    "modules/carteiras/infrastructure",
-    "modules/relatorios/domain",
-    "modules/relatorios/application",
-    "modules/relatorios/infrastructure",
-    "modules/painel/domain",
-    "modules/painel/application",
-    "modules/painel/infrastructure",
     "app",
+    "crates/*/*",
+    "modules/*/domain",
+    "modules/*/application",
+    "modules/*/infrastructure",
+    # MIT OR Apache-2.0. Listados um a um porque public/wit não é crate.
+    "public/contracts",
+    "public/integration",
+    "public/extension-sdk",
 ]
 
 # A casca Tauri do frontend é um projeto Cargo separado (como no geofencer):
@@ -81,21 +35,21 @@ expect_used = "deny"
 
 [workspace.dependencies]
 # ── Internos ────────────────────────────────────────────────────────────────
-shared-kernel = { path = "crates/shared-kernel" }
-mandacaru-tenancy = { path = "crates/mandacaru-tenancy" }
-mandacaru-modules = { path = "crates/mandacaru-modules" }
-mandacaru-integration = { path = "crates/mandacaru-integration" }
-mandacaru-contracts = { path = "crates/mandacaru-contracts" }
-mandacaru-db = { path = "crates/mandacaru-db" }
-mandacaru-eventstore = { path = "crates/mandacaru-eventstore" }
-mandacaru-testkit = { path = "crates/mandacaru-testkit" }
-mandacaru-node = { path = "crates/mandacaru-node" }
-mandacaru-p2p = { path = "crates/mandacaru-p2p" }
-mandacaru-anchor = { path = "crates/mandacaru-anchor" }
-mandacaru-extensions = { path = "crates/mandacaru-extensions" }
-mandacaru-extension-sdk = { path = "crates/mandacaru-extension-sdk" }
-mandacaru-directory = { path = "crates/mandacaru-directory" }
-mandacaru-relocation = { path = "crates/mandacaru-relocation" }
+shared-kernel = { path = "crates/base/shared-kernel" }
+mandacaru-tenancy = { path = "crates/base/tenancy" }
+mandacaru-modules = { path = "crates/base/modules" }
+mandacaru-integration = { path = "public/integration" }
+mandacaru-contracts = { path = "public/contracts" }
+mandacaru-db = { path = "crates/storage/db" }
+mandacaru-eventstore = { path = "crates/storage/eventstore" }
+mandacaru-testkit = { path = "crates/base/testkit" }
+mandacaru-node = { path = "crates/federation/node" }
+mandacaru-p2p = { path = "crates/federation/p2p" }
+mandacaru-anchor = { path = "crates/storage/anchor" }
+mandacaru-extensions = { path = "crates/extensions/host" }
+mandacaru-extension-sdk = { path = "public/extension-sdk" }
+mandacaru-directory = { path = "crates/cloud/directory" }
+mandacaru-relocation = { path = "crates/cloud/relocation" }
 plataforma-domain = { path = "modules/plataforma/domain" }
 plataforma-application = { path = "modules/plataforma/application" }
 plataforma-infrastructure = { path = "modules/plataforma/infrastructure" }
@@ -178,5 +132,5 @@ getrandom = "0.4"
 opentimestamps = "0.2"
 # Host das extensões WASM no Component Model (ADR 0004).
 wasmtime = { version = "51", default-features = false, features = ["component-model", "cranelift", "async", "runtime"] }
-# Lado da extensão: bindings gerados a partir de wit/.
+# Lado da extensão: bindings gerados a partir de public/wit/.
 wit-bindgen = "0.64"

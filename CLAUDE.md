@@ -11,9 +11,10 @@ responda, documente e escreva mensagens de commit em português.
 | --------------------------------------------- | --------------------------------------------------------------- |
 | Arquitetura técnica (decisões e ajustes)      | [Claude Doc](https://claude.ai/artifact/25zXdeyKqkv95Qn8fPj8fn) |
 | Regras de negócio por módulo (Event Storming) | [Claude Doc](https://claude.ai/artifact/UTCTLXfjUf3j4T2ma6fv6y) |
-| Decisões já tomadas                           | [`docs/adr/`](docs/adr) (0001 a 0009)                           |
+| Decisões já tomadas                           | [`docs/adr/`](docs/adr) (0001 a 0010)                           |
 | Layout, regra de dependência, modos           | [`docs/arquitetura.md`](docs/arquitetura.md)                    |
 | Cada contexto (agregados, portas)             | `modules/<contexto>/README.md`                                  |
+| Índice dos contextos e suas dependências      | [`modules/README.md`](modules/README.md)                        |
 
 Comandos no imperativo (`AbrirCaixa`), eventos no passado (`CaixaAberto`),
 nomes do mesmo jeito que no doc de regras.
@@ -73,17 +74,17 @@ nomes do mesmo jeito que no doc de regras.
 
 ## Estado da implementação (13/12/2026)
 
-| Crate                                   | Estado                                                                                                                                                                                                                          |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shared-kernel`                         | **Implementado**: ids, `Dinheiro`, CPF/CNPJ alfanumérico, `Quantidade`, `Aggregate` + `fold`, envelope, bus, validação, paginação, erros, portas, `load`/`append`                                                               |
-| `mandacaru-node`                        | **Implementado**: chave Ed25519, posse (`decide`, `route`), `CellGuard`, `Roster`. Falta verificar a assinatura ICP-Brasil do roster                                                                                            |
-| `mandacaru-eventstore`                  | **Parcial**: cadeia por (tenant, nó), verificação, `SqlEventStore` (SeaORM; `EventStore` e `OwnershipLookup`), outbox, inbox e congelamento. Projeções, âncoras, cursores, snapshots, export e transferência de posse são stubs |
-| `mandacaru-db`                          | **Implementado**: `connect_node` (SQLite ou Postgres), `connect_cloud` (ganchos de tenant), `migrate_node`, `migrate_cloud` (com RLS)                                                                                           |
-| `mandacaru-tenancy`                     | **Parcial**: escopo do tenant (`with_tenant`, `current_tenant`); o resto é stub                                                                                                                                                 |
-| `app`                                   | **Parcial**: boot por modo (`bootstrap::boot`), configuração `MANDACARU_*`, escopo do tenant, `GET /v1/node`, `mandacaru:migrate`. Sem autenticação: o nó só atende loopback e a nuvem responde 403                             |
-| `mandacaru-testkit`                     | **Implementado**: `InMemoryEventStore`, `FixedClock`, `assert_decides`, `assert_rejects`; exemplo em `tests/decider.rs`                                                                                                         |
-| Demais crates de `crates/`, `modules/*` | **Stubs**: só módulos com `//!` dizendo o que vai em cada arquivo                                                                                                                                                               |
-| `frontend/`                             | Só README (Next.js + Tauri 2, fora do workspace)                                                                                                                                                                                |
+| Crate                       | Estado                                                                                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared-kernel`             | **Implementado**: ids, `Dinheiro`, CPF/CNPJ alfanumérico, `Quantidade`, `Aggregate` + `fold`, envelope, bus, validação, paginação, erros, portas, `load`/`append`                                                               |
+| `mandacaru-node`            | **Implementado**: chave Ed25519, posse (`decide`, `route`), `CellGuard`, `Roster`. Falta verificar a assinatura ICP-Brasil do roster                                                                                            |
+| `mandacaru-eventstore`      | **Parcial**: cadeia por (tenant, nó), verificação, `SqlEventStore` (SeaORM; `EventStore` e `OwnershipLookup`), outbox, inbox e congelamento. Projeções, âncoras, cursores, snapshots, export e transferência de posse são stubs |
+| `mandacaru-db`              | **Implementado**: `connect_node` (SQLite ou Postgres), `connect_cloud` (ganchos de tenant), `migrate_node`, `migrate_cloud` (com RLS)                                                                                           |
+| `mandacaru-tenancy`         | **Parcial**: escopo do tenant (`with_tenant`, `current_tenant`); o resto é stub                                                                                                                                                 |
+| `app`                       | **Parcial**: boot por modo (`bootstrap::boot`), configuração `MANDACARU_*`, escopo do tenant, `GET /v1/node`, `mandacaru:migrate`. Sem autenticação: o nó só atende loopback e a nuvem responde 403                             |
+| `mandacaru-testkit`         | **Implementado**: `InMemoryEventStore`, `FixedClock`, `assert_decides`, `assert_rejects`; exemplo em `tests/decider.rs`                                                                                                         |
+| Demais crates e `modules/*` | **Stubs**: só módulos com `//!` dizendo o que vai em cada arquivo                                                                                                                                                               |
+| `frontend/`                 | Só README (Next.js + Tauri 2, fora do workspace)                                                                                                                                                                                |
 
 Dependências externas como `iroh` e `wasmtime` estão declaradas em
 `[workspace.dependencies]` mas nenhum crate as usa ainda. O `laravel-rust` entra
@@ -108,9 +109,20 @@ publicado é antigo (0.2, 2023) e talvez seja preciso escrever o cliente; o
 service provider do Laravel Rust ainda não foi testado para registrar rotas,
 migrations e jobs por módulo.
 
+## Onde fica cada coisa (ADR 0010)
+
+- `app/`: a casca. `modules/<contexto>/`: o negócio.
+- `crates/{base,storage,federation,cloud,extensions}/`: os transversais. A pasta
+  dispensa o prefixo (`crates/storage/db` é o `mandacaru-db`).
+- `public/`: o que é MIT OR Apache-2.0 (`contracts`, `integration`,
+  `extension-sdk`, `wit/`).
+- Um arquivo por caso de uso, com o nome do doc de regras
+  (`application/src/commands/abrir_caixa.rs`); agregado grande vira `caixa.rs`
+  mais a pasta `caixa/`; o adaptador tem o mesmo nome de arquivo da porta.
+
 ## Como escrever um agregado
 
-Siga `crates/mandacaru-testkit/tests/decider.rs`:
+Siga `crates/base/testkit/tests/decider.rs`:
 
 ```rust
 pub struct Caixa;

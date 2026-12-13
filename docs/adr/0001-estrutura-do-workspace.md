@@ -1,6 +1,7 @@
 # ADR 0001: estrutura do workspace
 
 Data: 13/12/2026. Estado: aceita, ampliada pelas ADRs 0002 a 0006.
+Os caminhos das pastas foram revistos pela [ADR 0010](0010-topologia-de-diretorios.md).
 
 ## Decisão
 

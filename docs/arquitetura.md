@@ -89,7 +89,7 @@ Ninguém depende de `app`; domínio não depende de nada além do `shared-kernel
 | `mandacaru-p2p`           | `mandacaru-node`, `mandacaru-eventstore`, `mandacaru-tenancy`, `mandacaru-integration`                            |
 | `mandacaru-anchor`        | `mandacaru-eventstore`                                                                                            |
 | `mandacaru-extensions`    | `mandacaru-modules`, `mandacaru-tenancy`, `mandacaru-integration`, `mandacaru-eventstore`                         |
-| `mandacaru-extension-sdk` | nada do Mandacaru (só `wit/`)                                                                                     |
+| `mandacaru-extension-sdk` | nada do Mandacaru (só `public/wit/`)                                                                              |
 | `mandacaru-directory`     | `shared-kernel`                                                                                                   |
 | `mandacaru-relocation`    | `mandacaru-node`, `mandacaru-eventstore`, `mandacaru-directory`                                                   |
 | `mandacaru-app`           | tudo                                                                                                              |
@@ -209,32 +209,48 @@ flowchart BT
 ```
 mandacaru/
 ├── Cargo.toml                   workspace, versões e lints
-├── crates/                      transversais
-│   ├── shared-kernel            agregado, evento, ids (inclui NodeId), Dinheiro, CPF/CNPJ, bus, modo, portas genéricas
-│   ├── mandacaru-tenancy        escopo do tenant, hierarquia, delegação assinada, assinaturas de fluxo, elevação
-│   ├── mandacaru-modules        ids, origem (compilado ou WASM), manifesto, permissões, contribuições, capacidades
-│   ├── mandacaru-integration    linguagem publicada: envelope assinado e eventos de integração (MIT/Apache)
-│   ├── mandacaru-contracts      DTOs da API v1, pareamento de nó local, contribuições (MIT/Apache)
-│   ├── mandacaru-db             pool por modo (Postgres com RLS ou Postgres/SQLite), SeaORM 2, migrator
-│   ├── mandacaru-eventstore     log assinado e encadeado, donos, cursores, âncoras, outbox, inbox, projeções
-│   ├── mandacaru-node           modo, chave do nó, lista de nós assinada, dono por agregado, encaminhamento
-│   ├── mandacaru-p2p            iroh, descoberta, relays, replicação por cursor, fluxos
-│   ├── mandacaru-anchor         raiz Merkle do log e OpenTimestamps
-│   ├── mandacaru-extensions     host wasmtime, permissões, cotas, registro de extensões
-│   ├── mandacaru-extension-sdk  lado da extensão, wasm32-wasip2 (MIT/Apache)
-│   ├── mandacaru-directory      diretório da nuvem: tenant → célula
-│   ├── mandacaru-relocation     mudança de plano entre células e nós (replay)
-│   └── mandacaru-testkit        adaptadores em memória, cenários given/when/then
-├── modules/<contexto>/
-│   ├── domain/                  <contexto>-domain
-│   ├── application/             <contexto>-application
-│   ├── infrastructure/          <contexto>-infrastructure
-│   └── README.md
 ├── app/                         mandacaru-app: composition root em Laravel Rust, modo escolhido no boot
-├── wit/                         pacotes WIT mandacaru:host e mandacaru:events
+├── modules/
+│   ├── README.md                índice dos contextos
+│   └── <contexto>/
+│       ├── domain/              <contexto>-domain
+│       ├── application/         <contexto>-application
+│       ├── infrastructure/      <contexto>-infrastructure
+│       └── README.md
+├── crates/                      transversais (AGPL)
+│   ├── base/
+│   │   ├── shared-kernel        agregado, evento, ids (inclui NodeId), Dinheiro, CPF/CNPJ, bus, modo, portas genéricas
+│   │   ├── tenancy              escopo do tenant, hierarquia, delegação assinada, assinaturas de fluxo, elevação
+│   │   ├── modules              ids, origem (compilado ou WASM), manifesto, permissões, contribuições, capacidades
+│   │   └── testkit              adaptadores em memória, cenários given/when/then
+│   ├── storage/
+│   │   ├── db                   pool por modo (Postgres com RLS ou Postgres/SQLite), SeaORM 2, migrator
+│   │   ├── eventstore           log assinado e encadeado, donos, cursores, âncoras, outbox, inbox, projeções
+│   │   └── anchor               raiz Merkle do log e OpenTimestamps
+│   ├── federation/
+│   │   ├── node                 modo, chave do nó, lista de nós assinada, dono por agregado, encaminhamento
+│   │   └── p2p                  iroh, descoberta, relays, replicação por cursor, fluxos
+│   ├── cloud/
+│   │   ├── directory            diretório da nuvem: tenant → célula
+│   │   └── relocation           mudança de plano entre células e nós (replay)
+│   └── extensions/
+│       └── host                 host wasmtime, permissões, cotas, registro de extensões
+├── public/                      MIT OR Apache-2.0: não depende de nada de crates/ ou modules/
+│   ├── contracts                DTOs da API v1, pareamento de nó local, contribuições
+│   ├── integration              linguagem publicada: envelope assinado e eventos de integração
+│   ├── extension-sdk            lado da extensão, wasm32-wasip2
+│   └── wit/                     pacotes WIT mandacaru:host e mandacaru:events
 ├── frontend/                    Next.js + Tauri 2 (fora do workspace Cargo)
 └── docs/adr/                    decisões de arquitetura
 ```
+
+O nome de cada crate é `mandacaru-<pasta>`, menos o `shared-kernel` e o
+`crates/extensions/host`, que é o `mandacaru-extensions`
+([ADR 0010](adr/0010-topologia-de-diretorios.md)).
+
+Dentro de um módulo: um arquivo por caso de uso, com o nome do doc de regras
+(`commands/abrir_caixa.rs`); agregado grande vira `caixa.rs` mais a pasta
+`caixa/`; o adaptador tem o mesmo nome de arquivo da porta.
 
 ## Princípios
 

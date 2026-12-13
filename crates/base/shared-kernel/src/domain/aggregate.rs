@@ -9,7 +9,7 @@
 //! O estado é um valor (de preferência um `enum` com uma variante por fase do
 //! ciclo de vida), sem identidade nem métodos que o mudem por dentro. Quem
 //! carrega, decide e grava é a aplicação, com as funções de
-//! `application::ports::repository`.
+//! `application::load_append`.
 
 use std::fmt;
 

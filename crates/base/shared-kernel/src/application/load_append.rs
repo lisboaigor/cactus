@@ -12,12 +12,14 @@
 use chrono::{DateTime, Utc};
 use uuid::Uuid;
 
-use super::{
-    event_store::{AppendBatch, EventStore, EventStoreError, NewEvent, StreamId},
-    outbox::OutboxMessage,
-};
 use crate::{
-    application::context::ExecutionContext,
+    application::{
+        context::ExecutionContext,
+        ports::{
+            event_store::{AppendBatch, EventStore, EventStoreError, NewEvent, StreamId},
+            outbox::OutboxMessage,
+        },
+    },
     domain::{
         aggregate::{Aggregate, Version, fold},
         event::{DomainEvent, EventId},

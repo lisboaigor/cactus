@@ -24,6 +24,7 @@ pub use application::{
     context::{ExecutionContext, IdempotencyKey},
     deployment::DeploymentMode,
     errors::ApplicationError,
+    load_append::{Loaded, RepositoryError, append, load, stream_of},
     pagination::{MAX_PAGE_SIZE, Page, PageRequest},
     ports::{
         clock::{Clock, SystemClock},
@@ -32,7 +33,6 @@ pub use application::{
         },
         id_generator::{IdGenerator, UuidV7Generator},
         outbox::OutboxMessage,
-        repository::{Loaded, RepositoryError, append, load, stream_of},
     },
     validation::{Rules, ValidationFailure, ValidationFailures},
 };
